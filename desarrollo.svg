@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 510">
+<defs>
+<linearGradient id="pearl" x2=".93" y2=".25"><stop stop-color="#9199c6"/><stop offset=".16" stop-color="#edf0ff"/><stop offset=".43" stop-color="#fff"/><stop offset=".8" stop-color="#cdd4ee"/><stop offset="1" stop-color="#979ec7"/></linearGradient>
+<linearGradient id="navy" x2=".15" y2="1"><stop stop-color="#535988"/><stop offset=".6" stop-color="#262952"/><stop offset="1" stop-color="#141533"/></linearGradient>
+<linearGradient id="violet" x2=".4" y2="1"><stop stop-color="#ac96ff"/><stop offset="1" stop-color="#5d32de"/></linearGradient>
+<filter id="shadow" x="-30%" y="-35%" width="180%" height="190%"><feDropShadow dx="3" dy="10" stdDeviation="9" flood-color="#201557" flood-opacity=".42"/></filter>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.35" fill="#aea1ea"/></pattern>
+<g id="hub"><circle r="16" fill="url(#navy)" stroke="#8e97c9" stroke-width="2"/><circle r="10" fill="#16183e" stroke="#987bff" stroke-width="2"/><circle r="5" fill="url(#pearl)"/><path d="M-3 0h6" stroke="#454571" stroke-width="2"/></g>
+</defs>
+<style>
+text{font:600 12px Arial;fill:white;text-anchor:middle}
+@media(prefers-reduced-motion:no-preference){
+.tip,.key,.lit{animation:tap 3.2s ease-in-out var(--d) infinite}
+.key{animation-name:press}.lit{animation-name:glow}
+@keyframes tap{0%,15%,100%{transform:translateY(0)}6%,9%{transform:translateY(9px)}}
+@keyframes press{0%,15%,100%{transform:translateY(0)}6%,9%{transform:translateY(3px)}}
+@keyframes glow{0%,3%,18%,100%{opacity:0}6%,11%{opacity:1}}
+.rotor{transform-origin:291px 159px;animation:spin 10s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+}
+</style>
+<rect x="22" y="35" width="556" height="440" fill="url(#dots)" opacity=".47"/>
+<g transform="translate(21 27) scale(.93) rotate(-7 300 255)">
+<g filter="url(#shadow)">
+<rect x="35" y="250" width="530" height="213" rx="22" fill="url(#violet)"/>
+<rect x="35" y="243" width="530" height="212" rx="22" fill="url(#navy)" stroke="#aaa4ff" stroke-width="3"/>
+<rect x="44" y="252" width="512" height="194" rx="14" fill="#141630"/>
+<g transform="translate(69 273)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">1</text></g></g>
+<g transform="translate(111 273)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">2</text></g></g>
+<g transform="translate(153 273)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">3</text></g></g>
+<g transform="translate(195 273)"><g class="key" style="--d:1.24s"><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#violet)" stroke="#716ca8"/><rect class="lit" opacity="0" x="-17" y="-15" width="35" height="29" rx="6" fill="#39eaff"/><text y="4">4</text></g></g>
+<g transform="translate(237 273)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">5</text></g></g>
+<g transform="translate(279 273)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">6</text></g></g>
+<g transform="translate(321 273)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">7</text></g></g>
+<g transform="translate(363 273)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">8</text></g></g>
+<g transform="translate(405 273)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">9</text></g></g>
+<g transform="translate(447 273)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">0</text></g></g>
+<g transform="translate(489 273)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">−</text></g></g>
+<g transform="translate(531 273)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">+</text></g></g>
+<g transform="translate(69 311)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">Q</text></g></g>
+<g transform="translate(111 311)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">W</text></g></g>
+<g transform="translate(153 311)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">E</text></g></g>
+<g transform="translate(195 311)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">R</text></g></g>
+<g transform="translate(237 311)"><g class="key" style="--d:0.62s"><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#violet)" stroke="#716ca8"/><rect class="lit" opacity="0" x="-17" y="-15" width="35" height="29" rx="6" fill="#39eaff"/><text y="4">T</text></g></g>
+<g transform="translate(279 311)"><g class="key" style="--d:2.47s"><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#violet)" stroke="#716ca8"/><rect class="lit" opacity="0" x="-17" y="-15" width="35" height="29" rx="6" fill="#39eaff"/><text y="4">Y</text></g></g>
+<g transform="translate(321 311)"><g class="key" style="--d:0s"><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#violet)" stroke="#716ca8"/><rect class="lit" opacity="0" x="-17" y="-15" width="35" height="29" rx="6" fill="#39eaff"/><text y="4">U</text></g></g>
+<g transform="translate(363 311)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">I</text></g></g>
+<g transform="translate(405 311)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">O</text></g></g>
+<g transform="translate(447 311)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">P</text></g></g>
+<g transform="translate(489 311)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">[</text></g></g>
+<g transform="translate(531 311)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">]</text></g></g>
+<g transform="translate(69 349)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">A</text></g></g>
+<g transform="translate(111 349)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">S</text></g></g>
+<g transform="translate(153 349)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">D</text></g></g>
+<g transform="translate(195 349)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">F</text></g></g>
+<g transform="translate(237 349)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">G</text></g></g>
+<g transform="translate(279 349)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">H</text></g></g>
+<g transform="translate(321 349)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">J</text></g></g>
+<g transform="translate(363 349)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">K</text></g></g>
+<g transform="translate(405 349)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">L</text></g></g>
+<g transform="translate(447 349)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">;</text></g></g>
+<g transform="translate(489 349)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">:</text></g></g>
+<g transform="translate(531 349)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#violet)" stroke="#716ca8"/><text y="4">↵</text></g></g>
+<g transform="translate(69 387)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#violet)" stroke="#716ca8"/><text y="4">↑</text></g></g>
+<g transform="translate(111 387)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">Z</text></g></g>
+<g transform="translate(153 387)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">X</text></g></g>
+<g transform="translate(195 387)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">C</text></g></g>
+<g transform="translate(237 387)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">V</text></g></g>
+<g transform="translate(279 387)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">B</text></g></g>
+<g transform="translate(321 387)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">N</text></g></g>
+<g transform="translate(363 387)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">M</text></g></g>
+<g transform="translate(405 387)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">,</text></g></g>
+<g transform="translate(447 387)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">.</text></g></g>
+<g transform="translate(489 387)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">/</text></g></g>
+<g transform="translate(531 387)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#violet)" stroke="#716ca8"/><text y="4">↑</text></g></g>
+<g transform="translate(69 425)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">⌘</text></g></g>
+<g transform="translate(111 425)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">⌥</text></g></g>
+<g transform="translate(153 425)"><g class="key" style="--d:1.89s"><rect x="-17" y="-11" width="330" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="330" height="29" rx="6" fill="url(#violet)" stroke="#716ca8"/><rect class="lit" opacity="0" x="-17" y="-15" width="330" height="29" rx="6" fill="#39eaff"/><text y="4"> </text></g></g>
+<g transform="translate(489 425)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">←</text></g></g>
+<g transform="translate(531 425)"><g ><rect x="-17" y="-11" width="35" height="30" rx="6" fill="#080920"/><rect x="-17" y="-15" width="35" height="29" rx="6" fill="url(#navy)" stroke="#716ca8"/><text y="4">→</text></g></g>
+
+</g>
+<g filter="url(#shadow)">
+<path d="M275 117L388 36 442 115 334 176Z" fill="url(#navy)"/>
+<path d="M304 115L397 52M329 137L421 76" stroke="#957fff" stroke-width="8"/>
+<g transform="translate(400 79) rotate(-32)">
+<rect x="-64" y="-43" width="133" height="93" rx="17" fill="url(#navy)"/>
+<rect x="-51" y="-47" width="127" height="96" rx="20" fill="url(#pearl)" stroke="#9599bd" stroke-width="2"/>
+<rect x="-28" y="-29" width="81" height="58" rx="12" fill="url(#navy)"/>
+<path d="M-9-14H34M-9 0H34M-9 14H34" stroke="#74eeff" stroke-width="5" stroke-linecap="round"/>
+</g>
+<path d="M182 193L211 123 288 89 354 124 385 231 350 268 315 224 208 236Z" fill="url(#navy)"/>
+<path d="M183 193L203 123Q206 113 224 105L288 80Q302 74 314 85L360 121 354 198 314 219 206 213Z" fill="url(#pearl)" stroke="#8e98c2" stroke-width="2"/>
+<path d="M195 179L225 135 250 127M325 114L342 132 335 172M219 194L248 177" stroke="#898fb7" stroke-width="3" fill="none"/>
+<circle cx="291" cy="159" r="41" fill="url(#navy)" stroke="white" stroke-width="4"/>
+<circle class="rotor" cx="291" cy="159" r="32" fill="none" stroke="#76f6ff" stroke-width="4" stroke-dasharray="33 6 5 6"/>
+<path d="M282 151L272 159 282 167M300 151L310 159 300 167M296 145L286 173" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g transform="translate(204 209) rotate(16.256430780013297)">
+<rect x="-10.5" width="21" height="37.36400006586749" rx="9" fill="#1c2046"/>
+<g >
+<rect x="-13.5" y="6" width="27" height="23.364000065867483" rx="10" fill="url(#pearl)" stroke="#8490ba"/>
+
+</g></g><g transform="translate(195.5 238.15) rotate(1.1080974046325038)">
+<rect x="-10.5" width="21" height="32.85483513774551" rx="9" fill="#1c2046"/>
+<g class="tip" style="--d:1.24s">
+<rect x="-13.5" y="6" width="27" height="18.854835137745507" rx="10" fill="url(#pearl)" stroke="#8490ba"/>
+<rect x="-11" y="12.854835137745507" width="22" height="18" rx="8" fill="url(#violet)"/><path d="M-6 20.854835137745507h12" stroke="#8cffff" stroke-width="3"/>
+</g></g><use xlink:href="#hub" x="204" y="209"/><use xlink:href="#hub" transform="translate(195.5 238.15) scale(.78)"/>
+<g transform="translate(243 214) rotate(8.535571294945301)">
+<rect x="-10.5" width="21" height="54.162374834183225" rx="9" fill="#1c2046"/>
+<g >
+<rect x="-13.5" y="6" width="27" height="40.162374834183225" rx="10" fill="url(#pearl)" stroke="#8490ba"/>
+
+</g></g><g transform="translate(236 260.64) rotate(-1.3850246349278592)">
+<rect x="-10.5" width="21" height="48.37208720864831" rx="9" fill="#1c2046"/>
+<g class="tip" style="--d:0.62s">
+<rect x="-13.5" y="6" width="27" height="34.37208720864831" rx="10" fill="url(#pearl)" stroke="#8490ba"/>
+<rect x="-11" y="28.37208720864831" width="22" height="18" rx="8" fill="url(#violet)"/><path d="M-6 36.37208720864831h12" stroke="#8cffff" stroke-width="3"/>
+</g></g><use xlink:href="#hub" x="243" y="214"/><use xlink:href="#hub" transform="translate(236 260.64) scale(.78)"/>
+<g transform="translate(284 217) rotate(8.210211361395473)">
+<rect x="-10.5" width="21" height="52.516507994353" rx="9" fill="#1c2046"/>
+<g >
+<rect x="-13.5" y="6" width="27" height="38.516507994353" rx="10" fill="url(#pearl)" stroke="#8490ba"/>
+
+</g></g><g transform="translate(277.5 262.05) rotate(-2.150270748379951)">
+<rect x="-10.5" width="21" height="46.97815028237299" rx="9" fill="#1c2046"/>
+<g class="tip" style="--d:2.47s">
+<rect x="-13.5" y="6" width="27" height="32.97815028237299" rx="10" fill="url(#pearl)" stroke="#8490ba"/>
+<rect x="-11" y="26.978150282372987" width="22" height="18" rx="8" fill="url(#violet)"/><path d="M-6 34.97815028237299h12" stroke="#8cffff" stroke-width="3"/>
+</g></g><use xlink:href="#hub" x="284" y="217"/><use xlink:href="#hub" transform="translate(277.5 262.05) scale(.78)"/>
+<g transform="translate(326 213) rotate(7.845914623238947)">
+<rect x="-10.5" width="21" height="54.61574214479915" rx="9" fill="#1c2046"/>
+<g >
+<rect x="-13.5" y="6" width="27" height="40.61574214479915" rx="10" fill="url(#pearl)" stroke="#8490ba"/>
+
+</g></g><g transform="translate(319.5 260.17) rotate(-2.0537140659537556)">
+<rect x="-10.5" width="21" height="48.85688593290235" rx="9" fill="#1c2046"/>
+<g class="tip" style="--d:0s">
+<rect x="-13.5" y="6" width="27" height="34.85688593290235" rx="10" fill="url(#pearl)" stroke="#8490ba"/>
+<rect x="-11" y="28.85688593290235" width="22" height="18" rx="8" fill="url(#violet)"/><path d="M-6 36.85688593290235h12" stroke="#8cffff" stroke-width="3"/>
+</g></g><use xlink:href="#hub" x="326" y="213"/><use xlink:href="#hub" transform="translate(319.5 260.17) scale(.78)"/>
+<g transform="translate(357 234) rotate(-28.786618310014028)">
+<rect x="-14.5" width="29" height="117.0614900862241" rx="9" fill="#1c2046"/>
+<g >
+<rect x="-17.5" y="6" width="35" height="103.0614900862241" rx="10" fill="url(#pearl)" stroke="#8490ba"/>
+
+</g></g><g transform="translate(410 330.46000000000004) rotate(16.291579079494284)">
+<rect x="-14.5" width="29" height="96.11841336110061" rx="9" fill="#1c2046"/>
+<g class="tip" style="--d:1.89s">
+<rect x="-17.5" y="6" width="35" height="82.11841336110061" rx="10" fill="url(#pearl)" stroke="#8490ba"/>
+<rect x="-11" y="76.11841336110061" width="22" height="18" rx="8" fill="url(#violet)"/><path d="M-6 84.11841336110061h12" stroke="#8cffff" stroke-width="3"/>
+</g></g><use xlink:href="#hub" x="357" y="234"/><use xlink:href="#hub" transform="translate(410 330.46000000000004) scale(.78)"/>
+
+</g></g></svg>
+

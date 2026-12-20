@@ -1,6 +1,13 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Josué Elihú Flores Roque | Computación e Informática</title>
 <link rel="stylesheet" href="style.css?v=2">
+<style>
+/* En pantallas táctiles evitar la superposición de dos SVG animados. */
+@media (pointer: coarse), (max-width: 760px) {
+  .slides img, .slides img[aria-hidden=true] { transition: none }
+  .slides img[aria-hidden=true] { display: none }
+}
+</style>
 </head><body id="inicio">
 <header><nav><a class="logo" href="#inicio"><i data-icon="code"></i> Josué Flores</a><div id="links"><a href="#inicio" class="active">Inicio</a><a href="#servicios">Servicios</a><a href="#experiencia">Experiencia</a><a href="#habilidades">Habilidades</a><a href="#formacion">Formación</a></div><a class="outline" href="#contacto"><i data-icon="mail"></i>Contacto</a><button aria-label="Menú" aria-expanded="false">☰</button></nav></header>
 <main><div class="hero"><div class="wrap">
@@ -12,8 +19,8 @@
 <div class="actions"><a class="primary" href="#inicio" onclick="event.preventDefault();window.print()"><i data-icon="download"></i>Guardar PDF</a><a class="outline" href="#contacto">Contactarme <i data-icon="arrow"></i></a></div></div>
 <div class="showcase">
 <div class="slides">
-  <img src="sistema.svg" alt="Procesador conectado a una nube, una base de datos y una red">
-  <img src="desarrollo.svg" aria-hidden="true" alt="Mano robótica escribiendo en un teclado iluminado">
+  <img src="sistema.png" data-animation="sistema.svg" width="600" height="510" alt="Procesador conectado a una nube, una base de datos y una red">
+  <img src="desarrollo.png" data-animation="desarrollo.svg" width="600" height="510" aria-hidden="true" alt="Mano robótica escribiendo en un teclado iluminado">
 </div>
 <div role="group" aria-label="Animación de portada">
   <button type="button" aria-label="Infraestructura" title="Infraestructura" aria-pressed="true"></button>
@@ -89,34 +96,71 @@ more.onclick=()=>{
 const scenes = document.querySelectorAll('.slides img')
 const dots = document.querySelectorAll('.showcase button')
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+const mobileSlides = matchMedia('(pointer: coarse), (max-width: 760px)')
+const frame = document.querySelector('.slides')
+const header = document.querySelector('header')
+const posters = Array.from(scenes, scene => scene.getAttribute('src'))
+const viewport = window.visualViewport
 let current = 0
-let timer
-let inView = true
-function restartSlides() {
+let timer, startTimer, pendingFrame
+let running = false
+let eligible
+
+function renderSlides() {
+  scenes.forEach((scene, i) => {
+    const active = i === current
+    const animate = running && (active || !mobileSlides.matches)
+    const source = animate ? scene.dataset.animation : posters[i]
+    if (scene.getAttribute('src') !== source) scene.src = source
+    scene.setAttribute('aria-hidden', !active)
+    dots[i].setAttribute('aria-pressed', active)
+  })
   clearTimeout(timer)
-  if (inView && !document.hidden && !reducedMotion.matches) {
-    timer = setTimeout(() => showSlide((current + 1) % scenes.length), 8000)
-  }
+  if (running) timer = setTimeout(() => showSlide((current + 1) % scenes.length), 8000)
 }
+
 function showSlide(index) {
   current = index
-  scenes.forEach((scene, i) => {
-    scene.setAttribute('aria-hidden', i !== current)
-    dots[i].setAttribute('aria-pressed', i === current)
-  })
-  restartSlides()
+  renderSlides()
+}
+
+function checkVisibility() {
+  pendingFrame = 0
+  const rect = frame.getBoundingClientRect()
+  const top = viewport?.offsetTop || 0
+  const bottom = top + (viewport?.height || innerHeight)
+  const visible = mobileSlides.matches
+    ? rect.top >= Math.max(top, header.getBoundingClientRect().bottom) && rect.bottom <= bottom
+    : rect.bottom > top && rect.top < bottom
+  const ready = visible && !document.hidden && !reducedMotion.matches
+  if (ready === eligible) return
+  eligible = ready
+  clearTimeout(startTimer)
+  if (!ready) {
+    running = false
+    renderSlides()
+    return
+  }
+  // Esperar a que se estabilicen las barras de navegación de Android.
+  startTimer = setTimeout(() => {
+    running = true
+    renderSlides()
+  }, mobileSlides.matches ? 300 : 0)
+}
+
+function scheduleCheck() {
+  if (!pendingFrame) pendingFrame = requestAnimationFrame(checkVisibility)
 }
 dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)))
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting
-    restartSlides()
-  })
-  observer.observe(document.querySelector('.slides'))
+for (const target of [window, viewport]) {
+  target?.addEventListener('scroll', scheduleCheck, {passive:true})
+  target?.addEventListener('resize', scheduleCheck)
 }
-document.addEventListener('visibilitychange', restartSlides)
-reducedMotion.addEventListener('change', restartSlides)
-restartSlides()
+document.addEventListener('visibilitychange', checkVisibility)
+reducedMotion.addEventListener('change', checkVisibility)
+mobileSlides.addEventListener('change', () => { eligible = undefined; checkVisibility() })
+if ('ResizeObserver' in window) new ResizeObserver(scheduleCheck).observe(frame)
+checkVisibility()
 
 const menu=document.querySelector('nav button'),list=document.querySelector('#links')
 menu.onclick=()=>menu.setAttribute('aria-expanded',list.classList.toggle('open'))

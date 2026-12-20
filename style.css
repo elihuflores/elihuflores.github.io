@@ -129,3 +129,29 @@ footer section{padding-bottom:96px}
 .showcase button[aria-pressed=true]::before{background:var(--v);transform:scale(1.2);box-shadow:0 0 0 4px #6847e71a}
 .showcase button:hover::before{background:#4d2cc6}
 .showcase button:focus-visible{outline:2px solid #5539ba}
+
+.identity img{height:auto;aspect-ratio:1;object-fit:cover}
+.slides{position:relative;width:100%;overflow:hidden}
+.slides img{position:absolute;inset:0;height:100%;object-fit:contain}
+.slides img[aria-hidden=true]{visibility:hidden;transition:opacity .75s,visibility 0s .75s}
+@media screen and (max-width:760px){
+  html{overscroll-behavior-y:contain;scroll-padding-top:66px}
+  .hero .wrap{padding-top:16px}
+  .intro .identity{margin-bottom:18px}
+  .intro h3{text-wrap:balance;line-height:1.32}
+  .intro p{font-size:16px;line-height:1.5;margin:12px 0 14px}
+  .actions{margin-top:18px;flex-wrap:wrap}
+  .actions a{font-size:14px;padding:11px 6px;min-height:44px}
+  .hero .showcase{width:min(100%,330px);padding-top:12px}
+  .whatsapp{width:46px;height:46px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  .whatsapp svg{width:28px}
+  .showcase button{width:44px;height:44px}
+  #links.open{max-height:calc(100dvh - 66px);overflow:auto}
+  #jobs article div,.training article,.grid article,.studies article{padding:17px}
+  #contacto .contacts a{min-height:36px}
+}
+@media screen and (max-width:375px){
+  .hero .showcase{width:calc(100% - 44px)}
+  nav .outline i{display:none}
+  .actions a{font-size:13px}
+}

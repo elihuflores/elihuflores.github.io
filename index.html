@@ -1,15 +1,15 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Josué Elihú Flores Roque | Computación e Informática</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head><body id="inicio">
 <header><nav><a class="logo" href="#inicio"><i data-icon="code"></i> Josué Flores</a><div id="links"><a href="#inicio" class="active">Inicio</a><a href="#servicios">Servicios</a><a href="#experiencia">Experiencia</a><a href="#habilidades">Habilidades</a><a href="#formacion">Formación</a></div><a class="outline" href="#contacto"><i data-icon="mail"></i>Contacto</a><button aria-label="Menú" aria-expanded="false">☰</button></nav></header>
 <main><div class="hero"><div class="wrap">
 <div class="intro">
-<div class="identity"><img src="perfil.jpg" alt="Josué Elihú Flores Roque"><h1>Josué Elihú<br><span>Flores Roque</span></h1></div>
+<div class="identity"><img src="perfil.jpg" width="320" height="320" alt="Josué Elihú Flores Roque"><h1>Josué Elihú<br><span>Flores Roque</span></h1></div>
 <h3>Profesional Técnico en Computación e Informática</h3>
 <p>Ofrezco soluciones informáticas para empresas e instituciones. Desarrollo aplicaciones para automatizar tareas, administro redes y servidores, y capacito a los equipos en el uso de herramientas digitales.</p>
 <div class="location"><i data-icon="pin"></i>Pomabamba, Áncash, Perú</div>
-<div class="actions"><a class="primary" href="#inicio" onclick="window.print();return false"><i data-icon="download"></i>Guardar PDF</a><a class="outline" href="#contacto">Contactarme <i data-icon="arrow"></i></a></div></div>
+<div class="actions"><a class="primary" href="#inicio" onclick="event.preventDefault();window.print()"><i data-icon="download"></i>Guardar PDF</a><a class="outline" href="#contacto">Contactarme <i data-icon="arrow"></i></a></div></div>
 <div class="showcase">
 <div class="slides">
   <img src="sistema.svg" alt="Procesador conectado a una nube, una base de datos y una red">
@@ -91,9 +91,10 @@ const dots = document.querySelectorAll('.showcase button')
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 let current = 0
 let timer
+let inView = true
 function restartSlides() {
   clearTimeout(timer)
-  if (!document.hidden && !reducedMotion.matches) {
+  if (inView && !document.hidden && !reducedMotion.matches) {
     timer = setTimeout(() => showSlide((current + 1) % scenes.length), 8000)
   }
 }
@@ -106,6 +107,13 @@ function showSlide(index) {
   restartSlides()
 }
 dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)))
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting
+    restartSlides()
+  })
+  observer.observe(document.querySelector('.slides'))
+}
 document.addEventListener('visibilitychange', restartSlides)
 reducedMotion.addEventListener('change', restartSlides)
 restartSlides()

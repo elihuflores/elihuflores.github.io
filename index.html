@@ -5,6 +5,12 @@
 @media screen and (max-width: 760px) {
   .hero { background: #f3f2ff; }
 }
+.slides .vector {
+  position:absolute; inset:0; pointer-events:none; contain:paint;
+  transition:opacity .75s ease-in-out;
+}
+.slides .vector[aria-hidden="true"] {opacity:0;visibility:hidden;transition:opacity .75s ease-in-out,visibility 0s .75s}
+.slides.still .vector {transition:none}
 </style>
 </head><body id="inicio">
 <header><nav><a class="logo" href="#inicio"><i data-icon="code"></i> Josué Flores</a><div id="links"><a href="#inicio" class="active">Inicio</a><a href="#servicios">Servicios</a><a href="#experiencia">Experiencia</a><a href="#habilidades">Habilidades</a><a href="#formacion">Formación</a></div><a class="outline" href="#contacto"><i data-icon="mail"></i>Contacto</a><button aria-label="Menú" aria-expanded="false">☰</button></nav></header>
@@ -16,10 +22,10 @@
 <div class="location"><i data-icon="pin"></i>Pomabamba, Áncash, Perú</div>
 <div class="actions"><a class="primary" href="#inicio" onclick="event.preventDefault();window.print()"><i data-icon="download"></i>Guardar PDF</a><a class="outline" href="#contacto">Contactarme <i data-icon="arrow"></i></a></div></div>
 <div class="showcase">
-<div class="slides">
+<div class="slides"><template id="illustrations">
   <img src="sistema.svg" width="600" height="510" alt="Procesador conectado a una nube, una base de datos y una red">
   <img src="desarrollo.svg" width="600" height="510" aria-hidden="true" alt="Mano robótica escribiendo en un teclado iluminado">
-</div>
+</template></div>
 <div role="group" aria-label="Animación de portada">
   <button type="button" aria-label="Infraestructura" title="Infraestructura" aria-pressed="true"></button>
   <button type="button" aria-label="Desarrollo" title="Desarrollo" aria-pressed="false"></button>
@@ -91,41 +97,101 @@ more.onclick=()=>{
  more.textContent=expanded?'Mostrar menos ↑':'Ver experiencia anterior ↓'
  if(!expanded)document.querySelector('#experiencia').scrollIntoView()
 }
-const scenes = document.querySelectorAll('.slides img')
+const frame = document.querySelector('.slides')
+const originals = [...document.querySelector('#illustrations').content.querySelectorAll('img')]
 const dots = document.querySelectorAll('.showcase button')
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
-const frame = document.querySelector('.slides')
+const mobile = matchMedia('(pointer: coarse), (max-width: 760px)')
+const header = document.querySelector('header')
 let current = 0
-let timer
-let inView = true
+let timer, resumeTimer, pendingFrame
+let visible = false
+let scenes = []
+let generation = 0
 
-function restartSlides() {
+// En móvil cada SVG tiene sus propios estilos y conserva el fotograma al pausar.
+async function loadVector(image) {
+  const response = await fetch(image.src)
+  if (!response.ok) throw Error(response.status)
+  const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement
+  if (svg.localName !== 'svg') throw Error('SVG no válido')
+  const holder = document.createElement('div')
+  holder.className = 'vector'
+  holder.setAttribute('role', 'img')
+  holder.setAttribute('aria-label', image.alt)
+  const root = holder.attachShadow({mode:'open'})
+  const style = document.createElement('style')
+  style.textContent = 'svg{display:block;width:100%;height:100%}:host(:not(.playing)) svg *{animation-play-state:paused!important}'
+  root.append(document.importNode(svg,true),style)
+  return holder
+}
+
+function updateSlides(delay = 0) {
   clearTimeout(timer)
-  if (inView && !document.hidden && !reducedMotion.matches) {
-    timer = setTimeout(() => showSlide((current + 1) % scenes.length), 8000)
+  clearTimeout(resumeTimer)
+  const play = visible && !document.hidden && !reducedMotion.matches
+  frame.classList.toggle('still', !play)
+  scenes.forEach((scene,i) => {
+    scene.classList.remove('playing')
+    scene.setAttribute('aria-hidden',i !== current)
+    dots[i].setAttribute('aria-pressed',i === current)
+  })
+  if (!play || !scenes.length) return
+  if (mobile.matches) {
+    resumeTimer = setTimeout(() => scenes[current].classList.add('playing'),delay)
   }
+  timer = setTimeout(() => showSlide((current + 1) % scenes.length),8000)
 }
 
 function showSlide(index) {
+  if (index === current) return
   current = index
-  scenes.forEach((scene, i) => {
-    scene.setAttribute('aria-hidden', i !== current)
-    dots[i].setAttribute('aria-pressed', i === current)
-  })
-  restartSlides()
+  updateSlides(780)
 }
 
-dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)))
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting
-    restartSlides()
-  })
-  observer.observe(frame)
+function checkPosition() {
+  pendingFrame = 0
+  const rect = frame.getBoundingClientRect()
+  const view = window.visualViewport
+  const top = view?.offsetTop || 0
+  const bottom = top + (view?.height || innerHeight)
+  const inside = mobile.matches
+    ? rect.top >= Math.max(top,header.getBoundingClientRect().bottom) && rect.bottom <= bottom
+    : rect.bottom > top && rect.top < bottom
+  if (visible === inside) return
+  visible = inside
+  updateSlides(300)
 }
-document.addEventListener('visibilitychange', restartSlides)
-reducedMotion.addEventListener('change', restartSlides)
-restartSlides()
+
+function scheduleCheck() {
+  if (!pendingFrame) pendingFrame = requestAnimationFrame(checkPosition)
+}
+
+async function mountSlides() {
+  const token = ++generation
+  visible = false
+  updateSlides()
+  let next = originals
+  if (mobile.matches && location.protocol !== 'file:') {
+    try { next = await Promise.all(originals.map(loadVector)) }
+    catch (error) { console.warn('No se pudieron integrar los SVG',error) }
+  }
+  if (token !== generation) return
+  scenes = next
+  frame.replaceChildren(...scenes)
+  updateSlides()
+  checkPosition()
+}
+dots.forEach((dot,i) => dot.addEventListener('click',()=>showSlide(i)))
+for (const target of [window,window.visualViewport]) {
+  target?.addEventListener('scroll',scheduleCheck,{passive:true})
+  target?.addEventListener('resize',scheduleCheck)
+}
+document.addEventListener('visibilitychange',()=>updateSlides(300))
+reducedMotion.addEventListener('change',()=>updateSlides(300))
+mobile.addEventListener('change',mountSlides)
+if ('ResizeObserver' in window) new ResizeObserver(scheduleCheck).observe(frame)
+mountSlides()
 
 const menu=document.querySelector('nav button'),list=document.querySelector('#links')
 menu.onclick=()=>menu.setAttribute('aria-expanded',list.classList.toggle('open'))

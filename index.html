@@ -23,12 +23,12 @@
 <div class="actions"><a class="primary" href="#inicio" onclick="event.preventDefault();window.print()"><i data-icon="download"></i>Guardar PDF</a><a class="outline" href="#contacto">Contactarme <i data-icon="arrow"></i></a></div></div>
 <div class="showcase">
 <div class="slides"><template id="illustrations">
-  <img src="sistema.svg" width="600" height="510" alt="Procesador conectado a una nube, una base de datos y una red">
-  <img src="desarrollo.svg" width="600" height="510" aria-hidden="true" alt="Mano robótica escribiendo en un teclado iluminado">
+  <img src="desarrollo.svg" width="600" height="510" alt="Mano robótica escribiendo en un teclado iluminado">
+  <img src="sistema.svg" width="600" height="510" aria-hidden="true" alt="Procesador conectado a una nube, una base de datos y una red">
 </template></div>
 <div role="group" aria-label="Animación de portada">
-  <button type="button" aria-label="Infraestructura" title="Infraestructura" aria-pressed="true"></button>
-  <button type="button" aria-label="Desarrollo" title="Desarrollo" aria-pressed="false"></button>
+  <button type="button" aria-label="Desarrollo" title="Desarrollo" aria-pressed="true"></button>
+  <button type="button" aria-label="Infraestructura" title="Infraestructura" aria-pressed="false"></button>
 </div>
 </div>
 </div></div>
@@ -104,7 +104,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 const mobile = matchMedia('(pointer: coarse), (max-width: 760px)')
 const header = document.querySelector('header')
 let current = 0
-let timer, resumeTimer, pendingFrame
+let timer, pendingFrame
 let visible = false
 let scenes = []
 let generation = 0
@@ -130,27 +130,24 @@ async function loadVector(image) {
   return holder
 }
 
-function updateSlides(delay = 0) {
+function updateSlides() {
   clearTimeout(timer)
-  clearTimeout(resumeTimer)
   const play = visible && !document.hidden && !reducedMotion.matches
   frame.classList.toggle('still', !play)
   scenes.forEach((scene,i) => {
-    scene.classList.remove('playing')
+    // Ambos SVG siguen en movimiento durante el fundido.
+    scene.classList.toggle('playing', play)
     scene.setAttribute('aria-hidden',i !== current)
     dots[i].setAttribute('aria-pressed',i === current)
   })
   if (!play || !scenes.length) return
-  if (mobile.matches) {
-    resumeTimer = setTimeout(() => scenes[current].classList.add('playing'),delay)
-  }
   timer = setTimeout(() => showSlide((current + 1) % scenes.length),8000)
 }
 
 function showSlide(index) {
   if (index === current) return
   current = index
-  updateSlides(780)
+  updateSlides()
 }
 
 function checkPosition() {
@@ -159,12 +156,11 @@ function checkPosition() {
   const view = window.visualViewport
   const top = view?.offsetTop || 0
   const bottom = top + (view?.height || innerHeight)
-  const inside = mobile.matches
-    ? rect.top >= Math.max(top,header.getBoundingClientRect().bottom) && rect.bottom <= bottom
-    : rect.bottom > top && rect.top < bottom
+  const visibleTop = mobile.matches ? Math.max(top, header.getBoundingClientRect().bottom) : top
+  const inside = rect.bottom > visibleTop && rect.top < bottom
   if (visible === inside) return
   visible = inside
-  updateSlides(300)
+  updateSlides()
 }
 
 function scheduleCheck() {
@@ -191,8 +187,8 @@ for (const target of [window,window.visualViewport]) {
   target?.addEventListener('scroll',scheduleCheck,{passive:true})
   target?.addEventListener('resize',scheduleCheck)
 }
-document.addEventListener('visibilitychange',()=>updateSlides(300))
-reducedMotion.addEventListener('change',()=>updateSlides(300))
+document.addEventListener('visibilitychange',()=>updateSlides())
+reducedMotion.addEventListener('change',()=>updateSlides())
 mobile.addEventListener('change',mountSlides)
 if ('ResizeObserver' in window) new ResizeObserver(scheduleCheck).observe(frame)
 mountSlides()

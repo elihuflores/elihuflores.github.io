@@ -89,11 +89,50 @@ more.onclick=()=>{
  more.textContent=expanded?'Mostrar menos ↑':'Ver experiencia anterior ↓'
  if(!expanded)document.querySelector('#experiencia').scrollIntoView()
 }
+const variante = new URLSearchParams(location.search).get('prueba') || 'rutas'
+
+function configurarInfraestructura(svg) {
+  const pulso = svg.querySelector('.pulse')
+  if (!pulso) return
+  if (variante === 'sin-sombras' || variante === 'ligera') {
+    svg.querySelectorAll('[filter]').forEach(n => n.remove())
+  }
+  if (variante === 'sin-senales') pulso.remove()
+  if (variante === 'sin-flotacion') svg.querySelector('.float').style.animation = 'none'
+  if (!['rutas','ligera'].includes(variante)) return
+
+  // Un pequeño trazo por conexión en lugar de repintar el trazado discontinuo.
+  const ns = svg.namespaceURI
+  const css = svg.querySelector('style')
+  css.textContent += '@media(prefers-reduced-motion:no-preference){.viajero{animation:viajar 3s linear infinite}}@keyframes viajar{from{offset-distance:150px}to{offset-distance:300px}}'
+  for (const tramo of pulso.getAttribute('d').split('M').filter(Boolean)) {
+    const ruta = document.createElementNS(ns,'path')
+    ruta.setAttribute('d','M'+tramo)
+    const largo = ruta.getTotalLength()
+    const punto = document.createElementNS(ns,'path')
+    punto.setAttribute('class','viajero')
+    punto.setAttribute('d','M0 0h9')
+    punto.setAttribute('stroke','#7142ff')
+    punto.setAttribute('stroke-width','3')
+    punto.setAttribute('stroke-linecap','round')
+    punto.style.offsetPath = 'path("M'+tramo+'")'
+    punto.style.offsetAnchor = '0px 0px'
+    punto.style.offsetDistance = '170px'
+    const limite = Math.min(99,(largo-150)/1.5)
+    const nombre = 'viajar'+Math.round(largo)
+    css.textContent += '@keyframes '+nombre+'{0%{offset-distance:150px;opacity:1}'+(limite-2)+'%{opacity:1}'+limite+'%,100%{offset-distance:'+largo+'px;opacity:0}}'
+    punto.style.animationName = nombre
+    pulso.before(punto)
+  }
+  pulso.remove()
+}
+
 async function loadVector(image) {
   const response = await fetch(image.src)
   if (!response.ok) throw Error(response.status)
   const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement
   if (svg.localName !== 'svg') throw Error('SVG no válido')
+  configurarInfraestructura(svg)
   const holder = document.createElement('div')
   holder.className = 'vector'
   holder.setAttribute('role', 'img')
@@ -111,11 +150,11 @@ const ilustracion = document.createElement('img')
 ilustracion.alt = soloDesarrollo ? 'Mano robótica escribiendo en un teclado' : 'Procesador conectado a una red'
 const ruta = soloDesarrollo ? 'desarrollo.svg' : 'sistema.svg'
 const portada = document.querySelector('.slides')
-if (matchMedia('(pointer: coarse), (max-width: 760px)').matches && location.protocol !== 'file:') {
+if (location.protocol !== 'file:') {
   loadVector({src:ruta,alt:ilustracion.alt}).then(vector => {
     vector.classList.add('playing')
     portada.replaceChildren(vector)
-  }).catch(() => { ilustracion.src = ruta; portada.replaceChildren(ilustracion) })
+  }).catch(() => { portada.textContent = 'No se pudo cargar la prueba. Recarga la página.' })
 } else {
   ilustracion.src = ruta
   portada.replaceChildren(ilustracion)

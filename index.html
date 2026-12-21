@@ -115,6 +115,10 @@ async function loadVector(image) {
   if (!response.ok) throw Error(response.status)
   const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement
   if (svg.localName !== 'svg') throw Error('SVG no válido')
+  // En móvil, omitir solo las sombras desenfocadas de Infraestructura.
+  if (image.getAttribute('src') === 'sistema.svg') {
+    svg.querySelectorAll('[filter="url(#blur)"]').forEach(shadow => shadow.remove())
+  }
   const holder = document.createElement('div')
   holder.className = 'vector'
   holder.setAttribute('role', 'img')
